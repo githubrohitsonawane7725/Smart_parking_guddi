@@ -1,0 +1,93 @@
+
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* General container style for welcome & T&C blocks */
+    .index-container, .tc-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-height: 20vh;
+        color: #fff;
+        padding: 20px 5px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #f21515, #0521f2); /* red-blue gradient */
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+        margin: 30px 0;
+    }
+
+    .index-container h1, .tc-container h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+    }
+
+    /* Buttons style */
+    .btn-lg {
+        margin: 10px;
+        width: 200px;
+        font-size: 1.2rem;
+        font-weight: bold;
+    }
+
+    .btn-entry {
+        background-color: #0521f2;
+        border: none;
+        color: #fff;
+    }
+    .btn-entry:hover { background-color: #0212a5; }
+
+    .btn-exit {
+        background-color: #f21515;
+        border: none;
+        color: #fff;
+    }
+    .btn-exit:hover { background-color: #a50d0d; }
+
+    .btn-admin {
+        background-color: #28a745;
+        border: none;
+        color: #fff;
+    }
+    .btn-admin:hover { background-color: #1e7e34; }
+
+    /* T&C list style */
+    .tc-container ul {
+        list-style-type: disc;
+        padding-left: 25px;
+        text-align: left;
+        font-size: 1.2rem;
+        line-height: 1.6;
+        color: #fff;
+    }
+
+    .tc-container ul li {
+        margin-bottom: 15px;
+    }
+</style>
+
+<!-- Welcome Section -->
+<div class="index-container">
+    <h1>Welcome to SMARTPARK</h1>
+    <div>
+        <a href="{{ url_for('entry') }}" class="btn btn-entry btn-lg">Smart In</a>
+        <a href="{{ url_for('exit') }}" class="btn btn-exit btn-lg">Smart Exit</a>
+        <a href="{{ url_for('admin') }}" class="btn btn-admin btn-lg">ParkMaster</a>
+    </div>
+</div>
+
+<!-- Terms & Conditions Section -->
+<div class="tc-container">
+    <h2>Terms & Conditions (T&C) for SMARTPARK</h2>
+    <ul>
+        <li><strong>Parking Usage:</strong> The parking facility is for registered vehicles only. Unauthorized vehicles may be denied entry or towed at the owner’s risk.</li>
+        <li><strong>QR Ticket Validity:</strong> Each vehicle must scan a valid QR code issued by SMARTPARK at entry and exit. Tampering, duplication, or misuse of QR codes is strictly prohibited.</li>
+        <li><strong>Parking Duration & Fees:</strong> Parking fees are calculated based on entry and exit times. Overstaying beyond the allowed time may incur additional charges.</li>
+        <li><strong>Vehicle Safety:</strong> SMARTPARK is not responsible for any damage, theft, or loss of vehicles or personal belongings while parked in the facility.</li>
+        <li><strong>User Responsibility:</strong> Vehicle owners must ensure their vehicles are in proper working condition and comply with all traffic and safety rules inside the parking premises.</li>
+        <li><strong>Right to Refuse Entry:</strong> Management reserves the right to refuse parking to any vehicle or person for violation of these terms, safety concerns, or security reasons.</li>
+    </ul>
+</div>
+{% endblock %}

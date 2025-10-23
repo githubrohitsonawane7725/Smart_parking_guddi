@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    /* Center the card in the page */
+    .page-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1e07f1, #dd110a);
+    }
+
+    .payment-card {
+        width: 100%;
+        max-width: 500px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+    }
+
+    .payment-card h3 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 25px;
+        font-weight: 700;
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+
+    .btn-success {
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .details {
+        background: #f7f9fc;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .details p {
+        margin: 5px 0;
+        font-weight: 500;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="payment-card">
+        <h3>Complete Your Payment</h3>
+
+        <div class="details">
+            <p><strong>Vehicle No:</strong> {{ ticket.vehicle_no }}</p>
+            <p><strong>Owner Name:</strong> {{ ticket.owner_name }}</p>
+            <p><strong>Parking Fee:</strong> ₹{{ ticket.fee }}</p>
+        </div>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label class="form-label">Payment Method</label>
+                <select name="payment_method" class="form-select" required>
+                    <option value="">Select Method</option>
+                    <option>UPI</option>
+                    <option>Cash</option>
+                    <option>Credit Card</option>
+                    <option>Debit Card</option>
+                    <option>Net Banking</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">UTR / Transaction ID</label>
+                <input type="text" name="utr_no" class="form-control" placeholder="Enter UTR No or Transaction ID" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mobile Number</label>
+                <input type="text" name="mobile_no" class="form-control" placeholder="Enter Mobile Number" required>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-3">Submit Payment</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

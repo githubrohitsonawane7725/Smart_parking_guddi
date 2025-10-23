@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* Hide navbar */
+    .navbar {
+        display: none !important;
+    }
+
+    /* Full-page background */
+    .page-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #dd110a, #1e07f1); /* red-blue gradient */
+        font-family: 'Segoe UI', sans-serif;
+        padding: 30px;
+    }
+
+    /* Exit container with gradient card */
+    .exit-container {
+        background: linear-gradient(135deg, #e30606, #e4e4e6); /* purple-blue gradient */
+        padding: 40px 30px;
+        border-radius: 25px;
+        max-width: 500px;
+        width: 100%;
+        box-shadow: 0 8px 25px rgba(185, 79, 79, 0.4);
+        text-align: center;
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .exit-container:hover {
+        transform: scale(1.02);
+        box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+    }
+
+    .exit-container h2 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Input styling */
+    .exit-container input.form-control {
+        border-radius: 12px;
+        padding: 10px;
+        border: 2px solid #0521f2;
+        transition: all 0.3s;
+        background-color: rgba(255,255,255,0.2); /* slightly transparent */
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .exit-container input.form-control::placeholder {
+        color: rgba(255,255,255,0.7);
+    }
+
+    .exit-container input.form-control:focus {
+        border-color: #f21515;
+        box-shadow: 0 0 10px rgba(242,21,21,0.3);
+        outline: none;
+        background-color: rgba(255,255,255,0.2);
+        color: #fff;
+    }
+
+    /* Button styling */
+    .exit-container button {
+        margin-top: 15px;
+        width: 100%;
+        border-radius: 12px;
+        font-weight: bold;
+        background: linear-gradient(to right, #f21515, #0521f2);
+        border: none;
+        color: #fff;
+        padding: 10px;
+        transition: 0.3s;
+    }
+
+    .exit-container button:hover {
+        background: linear-gradient(to right, #f6f6f9, #f21515);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Ticket card styling - remove white background */
+    .ticket-card {
+        background: transparent; /* remove white background */
+        color: #fff;
+        border-radius: 20px;
+        padding: 20px;
+        margin-top: 30px;
+        text-align: left;
+    }
+
+    .ticket-card h5 {
+        font-weight: bold;
+        margin-bottom: 15px;
+        color: #fff;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+    }
+
+    .ticket-card p {
+        margin: 5px 0;
+    }
+
+    .alert {
+        border-radius: 12px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="page-wrapper">
+    <div class="exit-container">
+        <h2>Vehicle Exit</h2>
+        <form method="post" action="{{ url_for('exit') }}">
+            <div class="mb-3">
+                <label class="form-label">Ticket ID</label>
+                <input type="text" class="form-control" name="ticket_id" placeholder="Enter ticket ID from QR" required>
+            </div>
+            <button type="submit">Submit Exit</button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="mt-3">
+              {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        {% if ticket %}
+        <div class="ticket-card">
+            <h5>Exit Details</h5>
+            <p><strong>Ticket ID:</strong> {{ ticket.ticket_id }}</p>
+            <p><strong>Vehicle:</strong> {{ ticket.vehicle_no }}</p>
+            <p><strong>Owner:</strong> {{ ticket.owner_name }}</p>
+            <p><strong>Vehicle Type:</strong> {{ ticket.vehicle_type }}</p>
+            <p><strong>Parking Duration:</strong> {{ ticket.parking_hours }} hour(s)</p>
+            <p><strong>Entry Time:</strong> {{ ticket.entry_time }}</p>
+            <p><strong>Exit Time:</strong> {{ ticket.exit_time if ticket.exit_time else 'Processing...' }}</p>
+            <p><strong>Fee:</strong> ₹{{ fee }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
